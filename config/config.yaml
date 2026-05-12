@@ -1,0 +1,156 @@
+# config.yaml — Projet Compagnon
+# Configuration globale de IONA — Assistant IA Génie Civil
+# Unités de référence : mm | kN | MPa | kN/m | kN/m²
+# Date : 2026-04-11 — Version 2.0
+
+meta:
+  version:  "2.0"
+  projet:   "Compagnon"
+  date_maj: "2026-04-11"
+  zone:     "Bénin"
+
+# ---------------------------------------------------------------------------
+# Chemins
+# ---------------------------------------------------------------------------
+chemins:
+  data_dir:    "data"
+  docs_dir:    "docs"
+  logs_dir:    "logs"
+  chroma_path: "chroma_db"
+  materiaux:   "data/materiaux.json"
+  prix_locaux: "data/prix_locaux.json"
+  memoire:     "logs/iona_memory.json"
+
+# ---------------------------------------------------------------------------
+# Modèles Ollama
+# ---------------------------------------------------------------------------
+llm:
+  modele_prefere:   "llama3.2"
+  modeles_fallback: ["llama3.1", "mistral", "phi3"]
+  embedding_model:  "nomic-embed-text"
+  temperature:      0.3
+  num_predict:      1024
+  timeout_connect:  10      # secondes
+  timeout_read:     45      # secondes
+  max_retries:      3
+  backoff_base:     1.5     # secondes (exponentiel)
+
+# ---------------------------------------------------------------------------
+# RAG — Retrieval Augmented Generation
+# ---------------------------------------------------------------------------
+rag:
+  chroma_path:          "chroma_db"
+  chunk_size:           500
+  chunk_overlap:        50
+  top_k:                3
+  similarity_threshold: 0.7
+  collection_name:      "iona_docs"
+  embed_batch_size:     32
+
+# ---------------------------------------------------------------------------
+# Mémoire conversationnelle
+# ---------------------------------------------------------------------------
+memoire:
+  max_tours_session: 10
+  max_turns_resume:  6
+  max_resume_chars:  800
+  fichier:           "logs/iona_memory.json"
+
+# ---------------------------------------------------------------------------
+# Journalisation
+# ---------------------------------------------------------------------------
+logs:
+  dossier:           "logs"
+  fichier_principal: "iona.log"
+  fichier_alertes:   "iona_alertes.log"
+  max_taille_mb:     10
+  max_backups:       5
+  niveau_console:    "INFO"   # DEBUG | INFO | WARNING | ERROR
+
+# ---------------------------------------------------------------------------
+# Calculs structurels
+# ---------------------------------------------------------------------------
+calcul_version: "EC2-ELU-ELS-v2.0"
+
+calcul_plages:
+
+  # Béton
+  fck_min:  20      # MPa
+  fck_max:  90      # MPa
+
+  # Poutre (mm sauf q en kN/m)
+  b_min:    150
+  b_max:    1000
+  h_min:    200
+  h_max:    2000
+  L_min:    500
+  L_max:    20000
+  q_min:    0.0
+  q_max:    500.0
+
+  # Dalle (mm sauf q_surf en kN/m²)
+  h_dalle_min:  120
+  h_dalle_max:  500
+  Lx_min:       1000
+  Lx_max:       10000
+  q_surf_min:   0.0
+  q_surf_max:   20.0
+
+  # Poteau (mm sauf Nu en kN)
+  b_poteau_min:  200
+  b_poteau_max:  1000
+  l0_min:        1000
+  l0_max:        12000
+  Nu_min:        0.0
+  Nu_max:        10000.0
+
+  # Semelle (mm sauf q_sol en kPa)
+  q_sol_min:    50
+  q_sol_max:    500
+  h_sem_min:    300
+  a_poteau_min: 150
+
+# ---------------------------------------------------------------------------
+# Vérificateur — poids du score de confiance
+# ---------------------------------------------------------------------------
+verificateur:
+  poids_critique:  10
+  poids_attention: 3
+  poids_info:      1
+  seuil_bonne:     3
+  seuil_moyenne:   9
+  seuil_faible:    20
+
+# ---------------------------------------------------------------------------
+# Estimation financière
+# ---------------------------------------------------------------------------
+estimation:
+  devise:                "FCFA"
+  zone:                  "Bénin"
+  tva:                   0.18
+  ratio_acier_min_kg_m3: 50
+  ratio_acier_max_kg_m3: 250
+  variantes:
+    economique: 0.85
+    standard:   1.00
+    premium:    1.25
+
+# ---------------------------------------------------------------------------
+# Routeur
+# ---------------------------------------------------------------------------
+router:
+  max_retries_llm: 1
+  fallback_route:  "conversation"
+
+# ---------------------------------------------------------------------------
+# Interface (futur — lunettes AR)
+# ---------------------------------------------------------------------------
+interface:
+  langue_defaut:     "fr"
+  mode_streaming:    true
+  timeout_affichage: 60
+  code_couleurs:
+    VERT:   "#2ECC71"
+    ORANGE: "#F39C12"
+    ROUGE:  "#E74C3C"
+    INFO:   "#3498DB"

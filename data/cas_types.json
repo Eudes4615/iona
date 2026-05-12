@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "description": "Catalogue de démonstrations IONA — Projet Compagnon",
+    "zone": "Bénin",
+    "date_maj": "2026-04-11"
+  },
+
+  "demo": [
+    {
+      "id": "1",
+      "nom": "R+1 Bureau Cotonou",
+      "description": "Bâtiment R+1 usage bureau, sol sablonneux 150 kPa",
+      "commande": "!projet R1_bureau",
+      "beton": "C25/30",
+      "difficulte": "standard"
+    },
+    {
+      "id": "2",
+      "nom": "R+1 Habitation standard",
+      "description": "Maison R+1, charges légères, sol 150 kPa",
+      "commande": "!projet R1_habitation",
+      "beton": "C25/30",
+      "difficulte": "simple"
+    },
+    {
+      "id": "3",
+      "nom": "R+2 Bureau",
+      "description": "Immeuble R+2, charges importantes, sol 180 kPa",
+      "commande": "!projet R2_bureau",
+      "beton": "C30/37",
+      "difficulte": "avance"
+    }
+  ],
+
+  "quick_demos": [
+    {
+      "id": "q1",
+      "nom": "Poutre 6m",
+      "description": "Poutre de 6m, charge 50 kN/m, C25/30",
+      "commande": "quick poutre 6m 50kN/m",
+      "element": "poutre"
+    },
+    {
+      "id": "q2",
+      "nom": "Poutre légère 4m",
+      "description": "Poutre habitation 4m, charge 15 kN/m",
+      "commande": "quick poutre 4m 15kN/m",
+      "element": "poutre"
+    },
+    {
+      "id": "q3",
+      "nom": "Poteau 1000 kN",
+      "description": "Poteau fortement chargé, 1000 kN, R+2",
+      "commande": "quick poteau 1000kN",
+      "element": "poteau"
+    },
+    {
+      "id": "q4",
+      "nom": "Poteau 400 kN",
+      "description": "Poteau R+1 standard, 400 kN",
+      "commande": "quick poteau 400kN",
+      "element": "poteau"
+    },
+    {
+      "id": "q5",
+      "nom": "Dalle parking 5m",
+      "description": "Dalle parking 5m, charge 8 kN/m²",
+      "commande": "quick dalle 5m parking",
+      "element": "dalle"
+    },
+    {
+      "id": "q6",
+      "nom": "Dalle habitation 4m",
+      "description": "Dalle habitation 4m, charge légère",
+      "commande": "quick dalle 4m habitation",
+      "element": "dalle"
+    },
+    {
+      "id": "q7",
+      "nom": "Semelle 800 kN sol faible",
+      "description": "Semelle 800 kN, sol médiocre 100 kPa",
+      "commande": "quick semelle 800kN 100kPa",
+      "element": "semelle"
+    },
+    {
+      "id": "q8",
+      "nom": "Semelle 500 kN sol standard",
+      "description": "Semelle 500 kN, sol sablonneux 150 kPa",
+      "commande": "quick semelle 500kN 150kPa",
+      "element": "semelle"
+    },
+    {
+      "id": "q9",
+      "nom": "Aperçu projet 5m R+2",
+      "description": "Tous les éléments d'un projet 5m × 2 étages",
+      "commande": "quick all 5m",
+      "element": "all"
+    }
+  ],
+
+  "rag_demos": [
+    {
+      "id": "r1",
+      "nom": "Enrobage XC3",
+      "description": "Enrobage minimal pour classe d'exposition XC3",
+      "commande": "quel est l'enrobage minimal pour une classe XC3 ?"
+    },
+    {
+      "id": "r2",
+      "nom": "Moment réduit",
+      "description": "Définition et limite du moment réduit selon EC2",
+      "commande": "qu'est-ce que le moment réduit selon l'Eurocode 2 ?"
+    },
+    {
+      "id": "r3",
+      "nom": "Flambement poteau",
+      "description": "Vérification au flambement EC2 §5.8",
+      "commande": "comment vérifier le flambement d'un poteau selon l'Eurocode 2 ?"
+    }
+  ]
+}

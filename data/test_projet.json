@@ -1,0 +1,88 @@
+{
+  "projet": "R+1 Bureau standard",
+  "etages": 2,
+  "descente_charges": {
+    "projet": "R+1 Bureau standard",
+    "etages": 2,
+    "dalle": {
+      "poids_propre_kN": 75.0,
+      "charge_permanente_kN": 100.0,
+      "charge_exploitation_kN": 50.0,
+      "total_kN": 225.0,
+      "surface_m2": 20.0
+    },
+    "poutre": {
+      "charge_lineique_kN_m": 22.5,
+      "charge_par_poutre_kN": 112.5
+    },
+    "reaction_appui_kN": 56.25,
+    "poteau": {
+      "charge_par_etage_kN": 112.5,
+      "nb_etages": 2,
+      "charge_totale_poteau_kN": 225.0
+    },
+    "semelle": {
+      "Nu_kN": 225.0,
+      "contrainte_sol_kPa": 150,
+      "surface_m2": 1.5,
+      "cote_mm": 1225.0
+    }
+  },
+  "calculs": {
+    "dalle": {
+      "Lx_mm": 4000,
+      "Ly_mm": 5000,
+      "h_mm": 160.0,
+      "d_mm": 135.0,
+      "q_kN_m2": 7.5,
+      "beton": "C25/30",
+      "Mx_kN_m": 15.0,
+      "My_kN_m": 12.0,
+      "Asx_mm2_m": 284.0,
+      "choix_treillis": "ST30 (treillis soude)",
+      "verdict": "Section conforme",
+      "version": "EC2-ELU-v1.0"
+    },
+    "poutre": {
+      "L": 5000,
+      "b": 250,
+      "h_estimee": 500.0,
+      "d": 450.0,
+      "q": 22.5,
+      "beton": "C25/30",
+      "fck": 25,
+      "fcd": 16.67,
+      "fyd": 435,
+      "Med_kNm": 94.92,
+      "mu": 0.1125,
+      "As_mm2": 516.0,
+      "choix_barres": "3O16",
+      "verdict": "Section conforme",
+      "version": "EC2-ELU-v1.0"
+    },
+    "poteau": {
+      "b": 250,
+      "h": 250,
+      "Nu_kN": 225.0,
+      "beton": "C25/30",
+      "fcd": 16.67,
+      "fyd": 435,
+      "Nrd_beton_kN": 1041.88,
+      "As_mm2": 125.0,
+      "choix_barres": "4HA12",
+      "verdict": "Section beton suffisante, aciers minimums",
+      "version": "EC2-ELU-v1.0"
+    },
+    "semelle": {
+      "Nu_kN": 225.0,
+      "q_sol_kPa": 150,
+      "a_poteau_mm": 250,
+      "b_poteau_mm": 250,
+      "S_necessaire_m2": 1.5,
+      "cote_semelle_mm": 1225.0,
+      "hauteur_mm": 300,
+      "verdict": "Section conforme, attention au ferraillage",
+      "version": "EC2-ELU-v1.0"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+ollama
+chromadb
+pypdf
+python-docx
+rich
+pyyaml
+pytesseract
+pdf2image

@@ -1,0 +1,3 @@
+Le beton C25/30 a une resistance caracteristique fck de 25 MPa.
+L'enrobage minimal selon l'Eurocode 2 est de 25 mm pour les poutres.
+Le moment flechissant ELU se calcule avec un coefficient de 1.35 pour les charges permanentes.

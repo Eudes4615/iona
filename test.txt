@@ -1,0 +1,4 @@
+Poutre L=6000;b=300;q=50;C25/30
+Poteau Nu=800;b=300;h=300;C25/30
+Semelle Nu=500;a=300;q_sol=150
+Dalle Lx=4000;Ly=5000;q=8;C25/30

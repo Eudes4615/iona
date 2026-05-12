@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "projet": "Compagnon — Assistant IA Génie Civil",
+    "module": "Module Vérité — Base de données matériaux",
+    "version": "2.0",
+    "date": "2026-04-11",
+    "normes": ["EN 1990", "EN 1992-1-1", "EN 1993-1-1", "EN 10365"],
+    "duree_utilisation_ans": 50
+  },
+
+  "betons": {
+    "C20/25": {"fck": 20, "fcd": 13.33, "fctm": 2.2, "Ecm": 30000},
+    "C25/30": {"fck": 25, "fcd": 16.67, "fctm": 2.6, "Ecm": 31000},
+    "C30/37": {"fck": 30, "fcd": 20.00, "fctm": 2.9, "Ecm": 33000},
+    "C35/45": {"fck": 35, "fcd": 23.33, "fctm": 3.2, "Ecm": 34000},
+    "C40/50": {"fck": 40, "fcd": 26.67, "fctm": 3.5, "Ecm": 35000},
+    "C45/55": {"fck": 45, "fcd": 30.00, "fctm": 3.8, "Ecm": 36000},
+    "C50/60": {"fck": 50, "fcd": 33.33, "fctm": 4.1, "Ecm": 37000},
+    "_unites": {
+      "fck": "MPa",
+      "fcd": "MPa",
+      "fctm": "MPa",
+      "Ecm": "MPa"
+    },
+    "_notes": "fcd = fck / gamma_c (gamma_c = 1.5) — fctm selon EN 1992-1-1 Tableau 3.1"
+  },
+
+  "aciers_ba": {
+    "armatures_passives": {
+      "B400B": {"fyk": 400, "fyd": 348, "Es": 200000, "epsilon_uk_pct": 5.0},
+      "B500A": {"fyk": 500, "fyd": 435, "Es": 200000, "epsilon_uk_pct": 2.5},
+      "B500B": {"fyk": 500, "fyd": 435, "Es": 200000, "epsilon_uk_pct": 5.0},
+      "B500C": {"fyk": 500, "fyd": 435, "Es": 200000, "epsilon_uk_pct": 7.5}
+    },
+    "armatures_precontrainte": {
+      "Y1860": {"fpk": 1860, "fpd": 1565, "Ep": 195000, "epsilon_uk_pct": 3.5},
+      "Y1770": {"fpk": 1770, "fpd": 1490, "Ep": 195000, "epsilon_uk_pct": 3.5}
+    },
+    "_unites": {
+      "fyk": "MPa", "fyd": "MPa", "Es": "MPa",
+      "fpk": "MPa", "fpd": "MPa", "Ep": "MPa",
+      "epsilon_uk_pct": "%"
+    },
+    "_notes": "fyd = fyk / gamma_s (gamma_s = 1.15) — EN 1992-1-1 §3.2 et §3.3"
+  },
+
+  "aciers_charpente": {
+    "S235": {"fyk": 235, "fyd": 204, "fu": 360, "Es": 210000},
+    "S275": {"fyk": 275, "fyd": 239, "fu": 430, "Es": 210000},
+    "S355": {"fyk": 355, "fyd": 309, "fu": 510, "Es": 210000},
+    "S460": {"fyk": 460, "fyd": 400, "fu": 550, "Es": 210000},
+    "S500": {"fyk": 500, "fyd": 435, "fu": 590, "Es": 210000},
+    "_unites": {
+      "fyk": "MPa", "fyd": "MPa", "fu": "MPa", "Es": "MPa"
+    },
+    "_notes": "fu = résistance ultime — valeurs pour épaisseur t ≤ 40mm — EN 1993-1-1 Tableau 3.1"
+  },
+
+  "profiles": {
+    "IPE": {
+      "IPE160": {"h": 160, "b": 82,  "A_cm2": 20.1, "Iy_cm4": 869,   "Wply_cm3": 124.3, "iy_cm": 6.58},
+      "IPE200": {"h": 200, "b": 100, "A_cm2": 28.5, "Iy_cm4": 1943,  "Wply_cm3": 220.6, "iy_cm": 8.26},
+      "IPE240": {"h": 240, "b": 120, "A_cm2": 39.1, "Iy_cm4": 3892,  "Wply_cm3": 367.0, "iy_cm": 9.97},
+      "IPE270": {"h": 270, "b": 135, "A_cm2": 45.9, "Iy_cm4": 5790,  "Wply_cm3": 484.0, "iy_cm": 11.2},
+      "IPE300": {"h": 300, "b": 150, "A_cm2": 53.8, "Iy_cm4": 8356,  "Wply_cm3": 628.0, "iy_cm": 12.5},
+      "IPE360": {"h": 360, "b": 170, "A_cm2": 72.7, "Iy_cm4": 16270, "Wply_cm3": 1019,  "iy_cm": 15.0},
+      "IPE400": {"h": 400, "b": 180, "A_cm2": 84.5, "Iy_cm4": 23130, "Wply_cm3": 1307,  "iy_cm": 16.5}
+    },
+    "HEA": {
+      "HEA160": {"h": 152, "b": 160, "A_cm2": 38.8,  "Iy_cm4": 1673,  "Wply_cm3": 245.1, "iy_cm": 6.57},
+      "HEA200": {"h": 190, "b": 200, "A_cm2": 53.8,  "Iy_cm4": 3692,  "Wply_cm3": 429.5, "iy_cm": 8.28},
+      "HEA240": {"h": 230, "b": 240, "A_cm2": 76.8,  "Iy_cm4": 7763,  "Wply_cm3": 744.6, "iy_cm": 10.1},
+      "HEA300": {"h": 290, "b": 300, "A_cm2": 112.5, "Iy_cm4": 18260, "Wply_cm3": 1383,  "iy_cm": 12.7}
+    },
+    "HEB": {
+      "HEB200": {"h": 200, "b": 200, "A_cm2": 78.1,  "Iy_cm4": 5696,  "Wply_cm3": 642.5, "iy_cm": 8.54},
+      "HEB300": {"h": 300, "b": 300, "A_cm2": 149.1, "Iy_cm4": 25170, "Wply_cm3": 1869,  "iy_cm": 13.0}
+    },
+    "_unites": {
+      "h": "mm", "b": "mm",
+      "A_cm2": "cm²",
+      "Iy_cm4": "cm⁴",
+      "Wply_cm3": "cm³",
+      "iy_cm": "cm"
+    },
+    "_notes": "Source : ArcelorMittal — EN 10365"
+  },
+
+  "coefficients_charges": {
+    "ELU": {
+      "combinaison_fondamentale": {
+        "formule": "1.35*G + 1.5*Q",
+        "gamma_G": 1.35,
+        "gamma_Q": 1.50
+      },
+      "combinaison_accidentelle": {
+        "formule": "G + A + psi1*Q",
+        "gamma_G": 1.00,
+        "gamma_Q": null,
+        "note": "A = action accidentelle"
+      }
+    },
+    "ELS": {
+      "caracteristique": {
+        "formule": "G + Q",
+        "gamma_G": 1.00,
+        "gamma_Q": 1.00
+      },
+      "frequente": {
+        "formule": "G + psi1*Q",
+        "gamma_G": 1.00,
+        "psi1_courant": 0.70
+      },
+      "quasi_permanente": {
+        "formule": "G + psi2*Q",
+        "gamma_G": 1.00,
+        "psi2_courant": 0.50
+      }
+    },
+    "coefficients_psi": {
+      "surcharge_cat_B_bureaux":    {"psi0": 0.7, "psi1": 0.5, "psi2": 0.3},
+      "surcharge_cat_C_publics":    {"psi0": 0.7, "psi1": 0.7, "psi2": 0.6},
+      "surcharge_cat_H_toiture":    {"psi0": 0.0, "psi1": 0.0, "psi2": 0.0},
+      "neige_altitude_inf_1000m":   {"psi0": 0.5, "psi1": 0.2, "psi2": 0.0},
+      "vent":                       {"psi0": 0.6, "psi1": 0.2, "psi2": 0.0}
+    },
+    "_notes": "EN 1990 §6.4 — Tableau A1.2(B) pour bâtiments"
+  },
+
+  "classes_exposition": {
+    "X0":  {"description": "Sans risque — béton non armé, environnement très sec", "cmin_dur_mm": null, "exemple": "Intérieur protégé"},
+    "XC1": {"description": "Carbonatation — sec ou humide en permanence",           "cmin_dur_mm": 15, "exemple": "Intérieur bâtiment"},
+    "XC2": {"description": "Carbonatation — humide, rarement sec",                  "cmin_dur_mm": 25, "exemple": "Fondations"},
+    "XC3": {"description": "Carbonatation — humidité modérée",                      "cmin_dur_mm": 25, "exemple": "Ext. abrité de la pluie"},
+    "XC4": {"description": "Carbonatation — cycles humide/sec",                     "cmin_dur_mm": 30, "exemple": "Façades exposées"},
+    "XS1": {"description": "Chlorures (eau de mer) — air marin sans contact direct","cmin_dur_mm": 35, "exemple": "Structures côtières"},
+    "XS2": {"description": "Chlorures (eau de mer) — submergé en permanence",       "cmin_dur_mm": 40, "exemple": "Ports, digues"},
+    "XS3": {"description": "Chlorures (eau de mer) — zones de marnage",             "cmin_dur_mm": 45, "exemple": "Piliers de pont maritime"},
+    "XF1": {"description": "Gel/dégel — saturation modérée, sans fondant",          "cmin_dur_mm": 25, "exemple": "Façades verticales"},
+    "XF4": {"description": "Gel/dégel — saturation élevée avec fondants",           "cmin_dur_mm": 35, "exemple": "Chaussées, tabliers"},
+    "_notes": "cmin_dur selon EN 1992-1-1 Tableau 4.4N — durée d'utilisation 50 ans"
+  }
+}

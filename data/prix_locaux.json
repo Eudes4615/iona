@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "devise": "FCFA",
+    "zone": "Bénin",
+    "ville_reference": "Cotonou",
+    "date_maj": "2026-04-11",
+    "source": "Bordereau des prix unitaires — MTPT Bénin 2025",
+    "note": "Prix hors TVA. TVA = 18% selon CGI Bénin art. 212."
+  },
+
+  "tva": 0.18,
+
+  "variantes": {
+    "economique": 0.85,
+    "standard":   1.00,
+    "premium":    1.25,
+    "_note": "Coefficients appliqués sur tous les prix unitaires"
+  },
+
+  "beton": {
+    "C20/25": 85000,
+    "C25/30": 90000,
+    "C30/37": 95000,
+    "C35/45": 105000,
+    "C40/50": 120000,
+    "C45/55": 135000,
+    "C50/60": 150000,
+    "_unite": "FCFA/m³",
+    "_note": "Prix fourniture + mise en œuvre sur chantier, sans coffrage"
+  },
+
+  "acier": {
+    "HA":     1200,
+    "HA500B": 1250,
+    "TS":     1500,
+    "TR":      950,
+    "T8":     1100,
+    "T10":    1150,
+    "T12":    1200,
+    "T14":    1220,
+    "T16":    1230,
+    "T20":    1250,
+    "T25":    1280,
+    "T32":    1320,
+    "_unite": "FCFA/kg",
+    "_note": "Prix fourni-posé, y compris ligatures et espaceurs"
+  },
+
+  "coffrage": {
+    "bois_ordinaire":    8000,
+    "bois_soigne":      11000,
+    "metallique":       15000,
+    "perdu_polystyrene": 6500,
+    "prix":              8000,
+    "_unite": "FCFA/m²",
+    "_note": "Clé 'prix' conservée pour compatibilité avec estimation.py"
+  },
+
+  "main_oeuvre": {
+    "gros_oeuvre":    0.30,
+    "finition":       0.15,
+    "etancheite":     0.20,
+    "_unite": "ratio sur coût matériaux",
+    "_note": "Taux constatés Cotonou / Parakou 2025 — hors charges patronales"
+  },
+
+  "divers": {
+    "transport":       0.05,
+    "divers":          0.10,
+    "installation_chantier": 0.03,
+    "etudes_controle": 0.04,
+    "_unite": "ratio sur coût matériaux",
+    "_note": "Installation chantier + études/contrôle ajoutés en v2"
+  },
+
+  "fondations": {
+    "semelle_isolee_beton": 92000,
+    "semelle_filante_beton": 88000,
+    "pieux_fore_D400":      95000,
+    "radier_general":       98000,
+    "_unite": "FCFA/m³",
+    "_note": "Béton de fondation, y compris fouilles et remblai"
+  },
+
+  "maconnerie": {
+    "parpaing_15":  4500,
+    "parpaing_20":  5200,
+    "brique_pleine":3800,
+    "brique_creuse":4200,
+    "_unite": "FCFA/m²",
+    "_note": "Fourni-posé, y compris mortier de pose"
+  },
+
+  "enduits": {
+    "ciment_interieur":  3500,
+    "ciment_exterieur":  4200,
+    "platrage":          2800,
+    "_unite": "FCFA/m²"
+  },
+
+  "carrelage": {
+    "sol_standard":   12000,
+    "sol_premium":    22000,
+    "mur_standard":   10000,
+    "faience":        14000,
+    "_unite": "FCFA/m²",
+    "_note": "Fourni-posé avec mortier-colle"
+  },
+
+  "charpente_couverture": {
+    "bois_tole":         18000,
+    "metal_tole":        22000,
+    "bac_acier":         28000,
+    "_unite": "FCFA/m²",
+    "_note": "Surface de toiture projetée au sol"
+  },
+
+  "equipements": {
+    "menuiserie_alu_m2":  85000,
+    "menuiserie_bois_m2": 55000,
+    "porte_metallique":   120000,
+    "vantail_pvc_m2":     65000,
+    "_unite": "FCFA/unité ou m²"
+  },
+
+  "reseaux": {
+    "electricite_basse_tension_m2": 8500,
+    "plomberie_sanitaire_m2":       9000,
+    "assainissement_ml":            25000,
+    "_unite": "FCFA/m² ou ml selon poste"
+  },
+
+  "couts_etudes": {
+    "architecte_pct_travaux":   0.05,
+    "ingenieur_structure_pct":  0.03,
+    "geometre_pct":             0.01,
+    "contr_technique_pct":      0.015,
+    "_unite": "ratio sur coût total travaux HT",
+    "_note": "Honoraires indicatifs — à négocier selon complexité"
+  }
+}
