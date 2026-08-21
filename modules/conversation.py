@@ -84,15 +84,32 @@ _session = HistoriqueSession()
 # ---------------------------------------------------------------------------
 def _detecter_modele_disponible() -> str | None:
     """
-    Teste les modèles dans l'ordre de préférence et retourne le premier disponible.
-    Retourne None si aucun modèle n'est accessible.
+    Teste les modèles Ollama dans l'ordre de préférence.
+
+    ``ollama.list()`` renvoie selon la version du client soit un objet
+    ``ListResponse``, soit un dictionnaire. Les noms peuvent aussi contenir
+    un tag, par exemple ``llama3.2:latest`` ; le nom réellement installé est
+    retourné pour éviter de perdre ce tag lors de l'appel suivant.
     """
     try:
-        noms = [m.model for m in modeles_installes.models]
-        for modele in MODELES_PREFERES:
-            if modele in noms:
-                logger.info(f"[conversation] modèle sélectionné : {modele}")
-                return modele
+        reponse = ollama.list()
+        modeles = getattr(reponse, "models", None)
+        if modeles is None and isinstance(reponse, dict):
+            modeles = reponse.get("models", [])
+
+        noms = []
+        for modele in modeles or []:
+            nom = getattr(modele, "model", None)
+            if nom is None and isinstance(modele, dict):
+                nom = modele.get("model") or modele.get("name")
+            if nom:
+                noms.append(str(nom))
+
+        for prefere in MODELES_PREFERES:
+            for nom in noms:
+                if nom == prefere or nom.startswith(f"{prefere}:"):
+                    logger.info(f"[conversation] modèle sélectionné : {nom}")
+                    return nom
     except Exception as e:
         logger.warning(f"[conversation] impossible de lister les modèles : {e}")
     return None
@@ -157,8 +174,11 @@ def chat(
 
     # Construction des messages
     if utiliser_historique:
-        _session.ajouter("user", prompt)
-        messages = _session.construire_contexte()
+        # Une requête qui échoue ne doit pas laisser un message orphelin
+        # dans le contexte des tours suivants.
+        messages = _session.construire_contexte() + [
+            {"role": "user", "content": prompt},
+        ]
     else:
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -220,8 +240,9 @@ def chat_stream(
     modele = _get_modele()
 
     if utiliser_historique:
-        _session.ajouter("user", prompt)
-        messages = _session.construire_contexte()
+        messages = _session.construire_contexte() + [
+            {"role": "user", "content": prompt},
+        ]
     else:
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -229,6 +250,7 @@ def chat_stream(
         ]
 
     reponse_complete = []
+
     try:
         stream = ollama.chat(
             model=modele,

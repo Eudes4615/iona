@@ -54,19 +54,33 @@ CHAMPS_REQUIS = [
     "contrainte_sol",
 ]
 
+CHAMPS_STRICTEMENT_POSITIFS = {
+    "epaisseur_dalle", "portee_dalle", "largeur_dalle",
+    "portee_poutre_max", "section_poutre_b",
+    "section_poteau_b", "section_poteau_h", "contrainte_sol",
+}
+
 def _valider_projet(projet: dict) -> list[str]:
     """Retourne la liste des champs manquants ou invalides."""
     erreurs = []
     for champ in CHAMPS_REQUIS:
         if champ not in projet:
             erreurs.append(f"Champ manquant : '{champ}'")
-        elif champ != "nom" and champ != "beton":
+        elif champ not in {"nom", "beton"}:
             try:
                 v = float(projet[champ])
-                if v < 0:
+                if champ in CHAMPS_STRICTEMENT_POSITIFS and v <= 0:
+                    erreurs.append(f"'{champ}' doit être strictement positif (reçu : {v})")
+                elif v < 0:
                     erreurs.append(f"'{champ}' doit être positif (reçu : {v})")
             except (TypeError, ValueError):
                 erreurs.append(f"'{champ}' doit être numérique (reçu : {projet[champ]!r})")
+
+    for champ in ("etages", "nb_poutres"):
+        if champ in projet:
+            valeur = projet[champ]
+            if isinstance(valeur, bool) or not isinstance(valeur, int) or valeur < 1:
+                erreurs.append(f"'{champ}' doit être un entier supérieur ou égal à 1 (reçu : {valeur!r})")
     return erreurs
 
 
@@ -338,8 +352,8 @@ def chainer_et_calculer(projet: dict) -> dict:
     )
 
     # — 2. Poutre —
-    print(f"DEBUG charges poutre : g={p['g_kN_m']} q={p['q_kN_m']}")
     poutre = calculer_poutre(
+
         L=projet["portee_poutre_max"],
         b=projet["section_poutre_b"],
         q=p["q_kN_m"],

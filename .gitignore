@@ -1,0 +1,38 @@
+# Environnements Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Configuration et secrets locaux
+.env
+.env.*
+!.env.example
+
+# Données et bases d’exécution
+chroma_db/
+*.sqlite
+*.sqlite3
+*.db
+
+# Journaux et rapports générés
+*.log
+logs/
+*.pdf
+*.xlsx
+*.csv
+
+# Artefacts de build
+build/
+dist/
+*.spec.bak
+
+# Outils et éditeurs
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+.DS_Store

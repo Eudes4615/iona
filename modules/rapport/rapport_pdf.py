@@ -408,9 +408,6 @@ def generer_rapport_projet(
         elem = c.get(cle, {})
         if cle == "poutre":
             elem = _normaliser_poutre(elem)
-            print(f"DEBUG PDF poutre charges: {elem.get('charges')}")
-            print(f"DEBUG PDF poutre geo: {elem.get('geometrie')}")
-            print(f"DEBUG PDF poutre mat: {elem.get('materiaux')}")
 
         if "erreur" in elem:
             story.append(Paragraph(f"Erreur : {elem['erreur']}", styles["normal"]))
