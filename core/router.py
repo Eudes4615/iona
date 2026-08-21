@@ -56,12 +56,14 @@ class DecisionRoutage:
 MOTS_CLES_CALCUL = [
     # Verbes d'action technique
     "calculer", "dimensionner", "déterminer", "vérifier", "vérification",
-    "calculez", "calculons", "comparer", "estimer", "optimiser", "quick"
+    "calculez", "calculons", "comparer", "estimer", "optimiser", "quick",
     # Éléments structurels
+
     "poutre", "poteau", "semelle", "dalle", "voile", "fondation", "radier",
     "console", "corbeau", "linteau", "escalier", "plancher",
     # Termes de calcul
     "ferraillage", "section", "portance", "flèche", "moment", "effort",
+
     "contrainte", "déformation", "résistance", "charge", "surcharge",
     "cisaillement", "torsion", "flambement", "instabilité",
     # Abréviations courantes
@@ -92,8 +94,12 @@ COMMANDES_DOC    = ("!rag", "!doc", "!norme")
 # Détection par regex (rapide, sans LLM)
 # ---------------------------------------------------------------------------
 def _contient_mots_cles(message: str, mots: list[str]) -> bool:
+    """Détecte un mot-clé comme terme complet, sans faux positifs de sous-chaîne."""
     msg_lower = message.lower()
-    return any(mot in msg_lower for mot in mots)
+    return any(
+        re.search(rf"(?<!\w){re.escape(mot.lower())}(?!\w)", msg_lower)
+        for mot in mots
+    )
 
 
 def _est_commande_explicite(message: str) -> Route | None:
@@ -102,10 +108,11 @@ def _est_commande_explicite(message: str) -> Route | None:
     None sinon.
     """
     msg = message.strip().lower()
-    if msg.startswith(COMMANDES_CALCUL):
+    if any(msg == commande or msg.startswith(f"{commande} ") for commande in COMMANDES_CALCUL):
         return Route.CALCUL
-    if msg.startswith(COMMANDES_DOC):
+    if any(msg == commande or msg.startswith(f"{commande} ") for commande in COMMANDES_DOC):
         return Route.RAG
+
     return None
 
 

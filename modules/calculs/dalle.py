@@ -126,11 +126,15 @@ def calculer_dalle(
     # Normalisation charge surfacique (kN/m²) via charge linéaire × 1
     # On passe par float direct car normalisation.py gère kN/m² dans charge_surf
     from utils.normalisation import normaliser
-    q_kNm2  = normaliser(q, q_unite.replace("²","2").lower()
-                          .replace("kn/m2","kn/m²"), "charge_surf") \
-              if q_unite.lower() not in ("kn/m²","kn/m2") \
-              else float(q)
-    g_kNm2  = float(g)
+    def _normaliser_charge_surf(valeur: float, unite: str) -> float:
+        unite_norm = unite.strip().lower().replace("²", "2")
+        unite_norm = unite_norm.replace("/m2", "/m²")
+        if unite_norm == "kn/m²":
+            return float(valeur)
+        return normaliser(valeur, unite_norm, "charge_surf")
+
+    q_kNm2 = _normaliser_charge_surf(q, q_unite)
+    g_kNm2 = _normaliser_charge_surf(g, g_unite)
 
     # Lx doit être la petite portée
     if Lx_mm > Ly_mm:
