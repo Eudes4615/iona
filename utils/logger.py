@@ -13,10 +13,12 @@ Enrichissements v2 :
   - Création automatique du dossier logs/ si absent
 """
 
+import atexit
 import json
 import os
-import uuid
+import queue
 import threading
+import uuid
 from datetime import datetime
 from pathlib import Path
 
@@ -37,8 +39,19 @@ MAX_LOG_BACKUPS = 5           # nombre de fichiers de rotation conservés
 SESSION_ID = str(uuid.uuid4())[:8]   # ex: "3f7a1c2b"
 
 # ---------------------------------------------------------------------------
-# Verrou thread-safe
+# Journalisation asynchrone
 # ---------------------------------------------------------------------------
+# Les calculs déposent les événements dans cette file puis reprennent
+# immédiatement. Un seul consommateur effectue les opérations lentes :
+# rotation, sérialisation et écriture disque.
+_LogItem = tuple[Path, dict]
+_log_queue: queue.Queue[_LogItem | object] = queue.Queue()
+_log_worker: threading.Thread | None = None
+_log_worker_lock = threading.Lock()
+_LOG_STOP = object()
+
+# Verrou conservé pour protéger les écritures synchrones internes et préserver
+# la sécurité si plusieurs chemins d’écriture sont ajoutés ultérieurement.
 _lock = threading.Lock()
 
 # ---------------------------------------------------------------------------
@@ -75,13 +88,110 @@ def _rotation_si_necessaire(fichier: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Écriture d'une entrée JSON dans un fichier
+# Écriture disque effectuée uniquement par le consommateur
 # ---------------------------------------------------------------------------
-def _ecrire(fichier: Path, entree: dict) -> None:
+def _ecrire_sync(fichier: Path, entree: dict) -> None:
+    """Écrit une entrée; cette fonction ne doit être appelée que par le worker."""
     with _lock:
         _rotation_si_necessaire(fichier)
         with open(fichier, "a", encoding="utf-8") as f:
             f.write(json.dumps(entree, ensure_ascii=False) + "\n")
+
+
+_LOG_BATCH_SIZE = 128
+
+
+def _ecrire_batch_sync(items: list[_LogItem]) -> None:
+    """Regroupe les événements par fichier pour réduire l’I/O et la contention."""
+    grouped: dict[Path, list[dict]] = {}
+    for fichier, entree in items:
+        grouped.setdefault(fichier, []).append(entree)
+
+    with _lock:
+        for fichier, entrees in grouped.items():
+            try:
+                _rotation_si_necessaire(fichier)
+                lignes = []
+                for entree in entrees:
+                    try:
+                        lignes.append(json.dumps(entree, ensure_ascii=False) + "\n")
+                    except (TypeError, ValueError):
+                        continue
+                if lignes:
+                    with open(fichier, "a", encoding="utf-8") as f:
+                        f.writelines(lignes)
+            except OSError:
+                # Une erreur de log ne doit jamais interrompre un calcul métier.
+                continue
+
+
+def _log_worker_loop() -> None:
+    while True:
+        item = _log_queue.get()
+        if item is _LOG_STOP:
+            _log_queue.task_done()
+            return
+
+        batch = [item]
+        stop_requested = False
+        for _ in range(_LOG_BATCH_SIZE - 1):
+            try:
+                next_item = _log_queue.get_nowait()
+            except queue.Empty:
+                break
+            if next_item is _LOG_STOP:
+                stop_requested = True
+                break
+            batch.append(next_item)
+
+        try:
+            _ecrire_batch_sync(batch)
+        finally:
+            for _ in batch:
+                _log_queue.task_done()
+            if stop_requested:
+                _log_queue.task_done()
+
+        if stop_requested:
+            return
+
+
+def _ensure_log_worker() -> None:
+    global _log_worker
+    with _log_worker_lock:
+        if _log_worker is None or not _log_worker.is_alive():
+            _log_worker = threading.Thread(
+                target=_log_worker_loop,
+                name="iona-log-writer",
+                daemon=True,
+            )
+            _log_worker.start()
+
+
+def flush_logs() -> None:
+    """Attend que toutes les entrées déjà déposées soient écrites sur disque."""
+    _log_queue.join()
+
+
+def shutdown_logs() -> None:
+    """Vide la file et arrête proprement le worker, notamment à la sortie du processus."""
+    global _log_worker
+    worker = _log_worker
+    if worker is None or not worker.is_alive():
+        return
+    flush_logs()
+    _log_queue.put(_LOG_STOP)
+    worker.join(timeout=5.0)
+    _log_worker = None
+
+
+def _ecrire(fichier: Path, entree: dict) -> None:
+    """Dépose une entrée sans effectuer d’I/O dans le thread appelant."""
+    _ensure_log_worker()
+    _log_queue.put_nowait((fichier, entree))
+
+
+atexit.register(shutdown_logs)
 
 
 # ---------------------------------------------------------------------------
